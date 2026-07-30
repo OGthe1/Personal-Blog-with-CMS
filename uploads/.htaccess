@@ -1,0 +1,15 @@
+# ============================================================
+# Block PHP execution in uploads directory for security
+# ============================================================
+# Prevents attackers from uploading and executing malicious
+# PHP scripts through the image upload feature.
+# ============================================================
+
+# Deny access to PHP files
+<FilesMatch "\.php$">
+    Require all denied
+</FilesMatch>
+
+# Alternative: Remove handler so PHP files are served as text
+RemoveHandler .php .phtml .php3 .php4 .php5
+RemoveType .php .phtml .php3 .php4 .php5

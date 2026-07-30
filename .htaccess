@@ -1,0 +1,42 @@
+# ============================================================
+# Apache URL Rewriting Rules for Personal Blog CMS
+# ============================================================
+# This file enables clean URLs for blog posts and admin pages.
+# It requires mod_rewrite to be enabled in Apache:
+#   sudo a2enmod rewrite   (Linux)
+# Or uncomment "LoadModule rewrite_module" in httpd.conf (XAMPP)
+# ============================================================
+
+RewriteEngine On
+
+# Base path - adjust if the blog is in a subfolder
+# Base path - uncomment if you have issues with URL rewriting
+# RewriteBase /CodeStuff/php/Personal%20Blog%20with%20CMS/
+
+# -----------------------------------------------------------
+# Rule 1: Admin pages
+# Map /login to login.php
+# Map /logout to logout.php
+# Map /admin or /admin/ to admin/dashboard.php
+# -----------------------------------------------------------
+RewriteRule ^login$              login.php [L,QSA]
+RewriteRule ^logout$             logout.php [L,QSA]
+RewriteRule ^admin$              admin/dashboard.php [L,QSA]
+RewriteRule ^admin/$             admin/dashboard.php [L,QSA]
+
+# -----------------------------------------------------------
+# Rule 2: Blog post clean URLs
+# Map /blog/some-post-slug to post.php?slug=some-post-slug
+# -----------------------------------------------------------
+RewriteRule ^blog/([a-zA-Z0-9\-]+)$  post.php?slug=$1 [L,QSA]
+
+# -----------------------------------------------------------
+# Rule 3: Default - serve existing files/directories as-is
+# -----------------------------------------------------------
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# -----------------------------------------------------------
+# Rule 4: Catch-all - redirect anything else to index.php
+# -----------------------------------------------------------
+RewriteRule ^(.*)$ index.php [L,QSA]
